@@ -81,50 +81,50 @@ AS	VK_D                	"\033D"
 
 ```VimL
 function! Terminal_MetaMode(mode)
-	set ttimeout
-	if $TMUX != ''
-		set ttimeoutlen=30
-	elseif &ttimeoutlen > 80 || &ttimeoutlen <= 0
-		set ttimeoutlen=80
-	endif
-	if has('nvim') || has('gui_running')
-		return
-	endif
-	function! s:metacode(mode, key)
-		if a:mode == 0
-			exec "set <M-".a:key.">=\e".a:key
-		else
-			exec "set <M-".a:key.">=\e]{0}".a:key."~"
-		endif
-	endfunc
-	for i in range(10)
-		call s:metacode(a:mode, nr2char(char2nr('0') + i))
-	endfor
-	for i in range(26)
-		call s:metacode(a:mode, nr2char(char2nr('a') + i))
-		call s:metacode(a:mode, nr2char(char2nr('A') + i))
-	endfor
-	if a:mode != 0
-		for c in [',', '.', '/', ';', '[', ']', '{', '}']
-			call s:metacode(a:mode, c)
-		endfor
-		for c in ['?', ':', '-', '_']
-			call s:metacode(a:mode, c)
-		endfor
-	else
-		for c in [',', '.', '/', ';', '{', '}']
-			call s:metacode(a:mode, c)
-		endfor
-		for c in ['?', ':', '-', '_']
-			call s:metacode(a:mode, c)
-		endfor
-	endif
+    set ttimeout
+    if $TMUX != ''
+        set ttimeoutlen=30
+    elseif &ttimeoutlen > 80 || &ttimeoutlen <= 0
+        set ttimeoutlen=80
+    endif
+    if has('nvim') || has('gui_running')
+        return
+    endif
+    function! s:metacode(mode, key)
+        if a:mode == 0
+            exec "set <M-".a:key.">=\e".a:key
+        else
+            exec "set <M-".a:key.">=\e]{0}".a:key."~"
+        endif
+    endfunc
+    for i in range(10)
+        call s:metacode(a:mode, nr2char(char2nr('0') + i))
+    endfor
+    for i in range(26)
+        call s:metacode(a:mode, nr2char(char2nr('a') + i))
+        call s:metacode(a:mode, nr2char(char2nr('A') + i))
+    endfor
+    if a:mode != 0
+        for c in [',', '.', '/', ';', '[', ']', '{', '}']
+            call s:metacode(a:mode, c)
+        endfor
+        for c in ['?', ':', '-', '_']
+            call s:metacode(a:mode, c)
+        endfor
+    else
+        for c in [',', '.', '/', ';', '{', '}']
+            call s:metacode(a:mode, c)
+        endfor
+        for c in ['?', ':', '-', '_']
+            call s:metacode(a:mode, c)
+        endfor
+    endif
 endfunc
 
 call Terminal_MetaMode(0)
 ```
 
-然后你就可以正确在 Vim 映射 ALT 键了，具体原理见 `:help set-termcap` 以及：
+然后你就可以正确在 Vim 映射 ALT 键了，如果使用本配置，在 `init/init-config.vim` 里已经有相关配置，不用额外设置。要深究原理的话可以见 `:help set-termcap` 以及：
 
 [http://www.skywind.me/blog/archives/1846](http://www.skywind.me/blog/archives/1846)
 
